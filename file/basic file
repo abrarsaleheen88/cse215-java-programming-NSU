@@ -1,0 +1,41 @@
+package com.mycompany.mavenproject2;
+
+import java.io.File;
+import java.util.Scanner;
+import java.io.FileWriter;
+public class Mavenproject2 {
+
+    public static void main(String[] args)
+    {
+          File f = new File ("Student.txt");
+         
+          
+          try
+          {f.createNewFile();
+           FileWriter w  = new FileWriter("Student.txt",true);
+           Scanner s = new Scanner(System.in);
+           
+           String S = s.next();
+           int i = s.nextInt();
+           w.write(S + " " + String.valueOf(i)+ "\n");
+           
+       
+           
+           w.close();
+           
+           
+           Scanner r  = new Scanner(f);
+           while (r.hasNext())
+           {String n = r.next();
+           int num = r.nextInt();
+           System.out.println(n+"  "+ num);}
+           r.close();
+           
+          }
+          catch(Exception e)
+          {
+          System.out.println(e);
+          }
+          
+    }
+}
